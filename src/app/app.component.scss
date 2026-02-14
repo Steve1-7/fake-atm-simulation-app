@@ -1,0 +1,48 @@
+$green: #00ff41;
+$red: #ff4d4d;
+$gold: #ffd700;
+$plat: #e5e4e2;
+
+.atm-shell {
+  width: 350px; background: #222; padding: 20px; border-radius: 20px;
+  box-shadow: 0 10px 50px rgba(0,0,0,0.5); color: white; font-family: monospace;
+}
+
+.screen {
+  background: #000; border: 3px solid #444; border-radius: 10px;
+  padding: 20px; text-align: center; margin-bottom: 20px;
+  .tier-badge {
+    font-size: 0.7rem; padding: 2px 10px; border-radius: 10px; color: black;
+    &[data-tier="Platinum"] { background: $plat; }
+    &[data-tier="Gold"] { background: $gold; }
+    &[data-tier="Basic"] { background: $green; }
+  }
+}
+
+.display h1 { color: $green; font-size: 2.5rem; margin: 10px 0; }
+.status { font-size: 0.8rem; height: 1rem; color: #888; }
+
+.keypad {
+  input { width: 100%; padding: 10px; border-radius: 5px; border: none; margin-bottom: 10px; text-align: center; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fast-cash { display: flex; gap: 5px; margin-top: 10px; button { flex: 1; font-size: 0.7rem; background: #333; color: white; } }
+}
+
+button { 
+  padding: 12px; border: none; border-radius: 5px; cursor: pointer; transition: 0.2s;
+  &:active { transform: scale(0.95); }
+}
+
+.btn-dep { background: #28a745; color: white; }
+.btn-wit { background: #dc3545; color: white; }
+.btn-opt { background: #444; color: white; }
+.btn-main { background: $green; color: black; width: 100%; font-weight: bold; }
+
+.history {
+  margin-top: 15px; max-height: 100px; overflow-y: auto; font-size: 0.8rem;
+  .tx { display: flex; justify-content: space-between; border-bottom: 1fr solid #333; padding: 4px 0; color: $red; }
+  .tx.dep { color: $green; }
+}
+
+.logout-btn { background: none; color: #555; width: 100%; margin-top: 15px; border: 1px dashed #444; }
+.pin-input { font-size: 2rem; text-align: center; letter-spacing: 10px; width: 100%; margin: 20px 0; }

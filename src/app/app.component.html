@@ -1,0 +1,58 @@
+<main class="atm-shell">
+@if (!isLoggedIn()) {
+  <div class="login-screen">
+    <div class="glow-logo">BANK OF ANGULAR</div>
+    <p>Enter 4-Digit PIN</p>
+    <input type="password" [(ngModel)]="enteredPin" maxlength="4" (keyup.enter)="login()" class="pin-input">
+    <button (click)="login()" class="btn-main">ACCESS ACCOUNT</button>
+    @if (loginError()) { <p class="error">{{ loginError() }}</p> }
+  </div>
+} @else {
+  <div class="screen">
+    <div class="tier-badge" [attr.data-tier]="userTier()">{{ userTier() }} MEMBER</div>
+    
+    @if (currentView() === 'atm') {
+      <div class="display">
+        <small>Balance</small>
+        <h1>${{ balance() }}</h1>
+        <p class="status">{{ statusMessage() }}</p>
+      </div>
+    } @else {
+      <div class="settings">
+        <h3>Update PIN</h3>
+        <input type="password" [(ngModel)]="newPin" maxlength="4" placeholder="New PIN">
+        <button (click)="changePin()" class="btn-main">Save</button>
+        <button (click)="currentView.set('atm')" class="btn-text">Back</button>
+      </div>
+    }
+  </div>
+
+  @if (currentView() === 'atm') {
+    <div class="keypad">
+      <input type="number" [(ngModel)]="amount" placeholder="0.00" class="amount-input">
+      <div class="grid">
+        <button (click)="deposit()" class="btn-dep">Deposit</button>
+        <button (click)="withdraw()" class="btn-wit">Withdraw</button>
+        <button (click)="currentView.set('settings')" class="btn-opt">PIN</button>
+        <button (click)="downloadReceipt()" class="btn-opt" [disabled]="history().length === 0">Receipt</button>
+      </div>
+      <div class="fast-cash">
+        <button (click)="fastCash(20)">$20</button>
+        <button (click)="fastCash(50)">$50</button>
+        <button (click)="fastCash(100)">$100</button>
+      </div>
+    </div>
+  }
+
+  <div class="history">
+    @for (tx of history(); track tx.date) {
+      <div class="tx" [class.dep]="tx.type === 'Deposit'">
+        <span>{{ tx.type }}</span>
+        <b>{{ tx.type === 'Deposit' ? '+' : '-' }}${{ tx.amount }}</b>
+      </div>
+    }
+  </div>
+
+  <button class="logout-btn" (click)="logout()">EJECT CARD</button>
+}
+</main>
